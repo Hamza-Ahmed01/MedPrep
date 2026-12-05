@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedPrep Duo — Medical School Entrance Tutoring in Romania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================
+     1. DESIGN SYSTEM (MINIMAL + CLINICAL PRECISION)
+     ========================================= */
+  :root {
+    --bg-canvas: #FFFFFF;
+    --bg-subtle: #FAFAFC;
+    --ink-primary: #090D16;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --accent: #4F46E5;
+    --accent-teal: #0D9488;
+    --accent-soft: rgba(79, 70, 229, 0.08);
+    --teal-soft: rgba(13, 148, 136, 0.09);
+    --radius-card: 20px;
+    --radius-pill: 999px;
+    --spring: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .med-site * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .med-site {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  .med-site h1, .med-site h2, .med-site h3, .med-site h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+    color: var(--ink-primary);
+  }
+
+  .med-container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .med-section {
+    padding: 115px 0;
+    position: relative;
+  }
+
+  .med-section--subtle {
+    background-color: var(--bg-subtle);
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  /* =========================================
+     2. SCROLL REVEAL
+     ========================================= */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s var(--spring), transform 0.8s var(--spring);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+
+  /* =========================================
+     3. BUTTONS & BADGES
+     ========================================= */
+  .btn-med {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.35s var(--spring);
+    border: 1px solid transparent;
+  }
+
+  .btn-med-primary {
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    box-shadow: 0 10px 25px -8px rgba(9, 13, 22, 0.32);
+  }
+
+  .btn-med-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 35px -10px rgba(79, 70, 229, 0.4);
+    background: #141B2D;
+  }
+
+  .btn-med-primary svg {
+    transition: transform 0.3s var(--spring);
+  }
+
+  .btn-med-primary:hover svg {
+    transform: translateX(4px);
+  }
+
+  .btn-med-outline {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    color: var(--ink-primary);
+    border-color: var(--border-strong);
+  }
+
+  .btn-med-outline:hover {
+    border-color: var(--ink-primary);
+    background: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  .eyebrow-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 15px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-hairline);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: 24px;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+    animation: pulseRing 2s infinite;
+  }
+
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+    70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+
+  /* =========================================
+     4. FLOATING GLASS HEADER
+     ========================================= */
+  .med-header {
+    position: sticky;
+    top: 16px;
+    z-index: 100;
+    max-width: 1112px;
+    margin: 16px auto 0;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.08);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 18.5px;
+    color: var(--ink-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 6px;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, var(--ink-primary), var(--accent));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--ink-primary);
+  }
+
+  .header-cta {
+    padding: 10px 20px;
+    font-size: 13.5px;
+  }
+
+  /* =========================================
+     5. HERO SECTION (DUAL-TRACK FOCUS)
+     ========================================= */
+  .hero-wrapper {
+    position: relative;
+    padding: 68px 0 110px;
+    overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 40%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -120px;
+    right: 5%;
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.11) 0%, rgba(13, 148, 136, 0.06) 45%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 4.8vw, 56px);
+    font-weight: 800;
+    margin-bottom: 22px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--ink-primary) 20%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-subtitle {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    max-width: 520px;
+    margin-bottom: 34px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  .hero-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    flex-wrap: wrap;
+  }
+
+  /* Dual Track Visual Card on Right */
+  .dual-track-visual {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 30px 60px -20px rgba(9, 13, 22, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .visual-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .track-mini-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.3s var(--spring);
+  }
+
+  .track-mini-card:hover {
+    background: #FFFFFF;
+    border-color: rgba(79, 70, 229, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.08);
+  }
+
+  .track-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .book-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .book-pill--corint {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .book-pill--barrons {
+    background: var(--teal-soft);
+    color: var(--accent-teal);
+  }
+
+  .tutor-tag {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .track-mini-card h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .track-mini-card p {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+
+  /* =========================================
+     6. INTERACTIVE CITY / TEXTBOOK MATCHER
+     ========================================= */
+  .section-head {
+    max-width: 640px;
+    margin-bottom: 44px;
+  }
+
+  .section-head--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: clamp(30px, 3.6vw, 42px);
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--ink-secondary);
+  }
+
+  .city-matcher-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border-hairline);
+    border-radius: 24px;
+    padding: 44px;
+    box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.08);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .matcher-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .city-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .city-chip {
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.25s var(--spring);
+  }
+
+  .city-chip:hover {
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+  }
+
+  .city-chip.selected {
+    background: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px -4px rgba(9, 13, 22, 0.25);
+  }
+
+  .matcher-output-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: 20px;
+    padding: 32px;
+  }
+
+  .output-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .matcher-output-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+
+  .matcher-output-card p {
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+    margin-bottom: 22px;
+  }
+
+  /* =========================================
+     7. SPOTLIGHT CARDS (THE TWO TRACKS)
+     ========================================= */
+  .tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .spotlight-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: 40px 36px;
+    transition: transform 0.35s var(--spring), border-color 0.35s ease, box-shadow 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(79, 70, 229, 0.06),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .spotlight-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(79, 70, 229, 0.25);
+    box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.12);
+  }
+
+  .spotlight-card h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .spotlight-card p {
+    font-size: 15px;
+    color: var(--ink-secondary);
+    margin-bottom: 24px;
+  }
+
+  .feature-checks {
+    list-style: none;
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 20px;
+    margin-bottom: 30px;
+  }
+
+  .feature-checks li {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    padding: 7px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .feature-checks li span {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* =========================================
+     8. MEET THE TWO MED STUDENTS
+     ========================================= */
+  .duo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .tutor-profile-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .profile-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .profile-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 1px solid var(--border-hairline);
+  }
+
+  .profile-meta h3 {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .profile-meta span {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .tutor-profile-card p {
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+  }
+
+  .profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mini-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    color: var(--ink-primary);
+  }
+
+  /* =========================================
+     9. HOW IT WORKS (3 STEPS)
+     ========================================= */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .step-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: 32px;
+  }
+
+  .step-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .step-card h3 {
+    font-size: 18.5px;
+    margin-bottom: 8px;
+  }
+
+  .step-card p {
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+  }
+
+  /* =========================================
+     10. ACCORDION FAQ
+     ========================================= */
+  .faq-box {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .faq-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 24px 0;
+    text-align: left;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    gap: 16px;
+  }
+
+  .faq-plus {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--ink-secondary);
+    transition: all 0.3s var(--spring);
+    flex-shrink: 0;
+  }
+
+  .faq-row.open .faq-plus {
+    transform: rotate(45deg);
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    border-color: var(--ink-primary);
+  }
+
+  .faq-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s var(--spring);
+  }
+
+  .faq-body p {
+    padding-bottom: 24px;
+    font-size: 15px;
+    color: var(--ink-secondary);
+  }
+
+  /* =========================================
+     11. CTA BANNER & FOOTER
+     ========================================= */
+  .med-cta-card {
+    position: relative;
+    background: var(--ink-primary);
+    border-radius: 28px;
+    padding: 76px 44px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .med-cta-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .med-cta-card h2 {
+    position: relative;
+    color: #FFFFFF;
+    font-size: clamp(28px, 3.8vw, 42px);
+    margin-bottom: 16px;
+  }
+
+  .med-cta-card p {
+    position: relative;
+    color: #94A3B8;
+    max-width: 540px;
+    margin: 0 auto 34px;
+    font-size: 16px;
+  }
+
+  .btn-med-white {
+    position: relative;
+    background: #FFFFFF;
+    color: var(--ink-primary);
+  }
+
+  .btn-med-white:hover {
+    background: #F8FAFC;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -8px rgba(255, 255, 255, 0.25);
+  }
+
+  .med-footer {
+    border-top: 1px solid var(--border-hairline);
+    padding: 56px 0 36px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* =========================================
+     12. RESPONSIVE
+     ========================================= */
+  @media (max-width: 960px) {
+    .med-header { margin: 12px 16px 0; }
+    .hero-grid, .city-matcher-box, .tracks-grid, .duo-grid, .steps-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .med-section { padding: 76px 0; }
+    .city-matcher-box, .med-cta-card { padding: 36px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="med-site">
+
+  <!-- FLOATING HEADER -->
+  <header class="med-header">
+    <div class="header-inner">
+      <a href="#" class="brand-logo">
+        <span class="brand-mark">+</span>
+        MedPrep Duo
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#choose-city">Select Your City</a></li>
+          <li><a href="#textbooks">The Two Books</a></li>
+          <li><a href="#about-us">About Us</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn-med btn-med-primary header-cta">Free Intro Call</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-wrapper">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="med-container">
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="eyebrow-badge">
+            <span class="pulse-dot"></span>
+            1-on-1 Tutoring by Romanian Med Students
+          </div>
+          <h1 class="hero-title">Get into Med School with a mentor who aced <span class="text-gradient">your exact book.</span></h1>
+          <p class="hero-subtitle">We’re two medical students in Romania who recently passed the entrance exam. Each of us specializes in one of the two official biology textbooks [Corint or Barron’s] so you get focused, city-specific prep.</p>
+          <div class="hero-actions">
+            <a href="#choose-city" class="btn-med btn-med-primary">
+              Find Your Exam Track
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#about-us" class="btn-med btn-med-outline">Meet the Two of Us</a>
+          </div>
+          <div class="hero-note">
+            <span>✓ Interactive online & face to face tutoring</span>
+            <span>•</span>
+            <span>✓ Limited spots (part-time student schedule)</span>
+          </div>
+        </div>
+
+        <!-- DUAL TRACK VISUAL CARD -->
+        <div class="dual-track-visual reveal reveal-delay-1">
+          <div class="visual-header">
+            <span>ROMANIA UMF ENTRANCE COVERAGE</span>
+            <span>2 BOOKS • 2 MENTORS</span>
+          </div>
+
+          <div class="track-mini-card">
+            <div class="track-badge-row">
+              <span class="book-pill book-pill--corint">CORINT TEXTBOOK</span>
+              <span class="tutor-tag">Led by [Name]</span>
+            </div>
+            <h3>Bucharest, Iași, Craiova</h3>
+            <p>Full breakdown of the Corint 11th-grade Biology textbook + official UMF multiple-choice question banks.</p>
+          </div>
+
+          <div class="track-mini-card">
+            <div class="track-badge-row">
+              <span class="book-pill book-pill--barrons">BARRON'S TEXTBOOK</span>
+              <span class="tutor-tag">Led by [Name]</span>
+            </div>
+            <h3>Cluj, Târgu Mureș, Timișoara, Brașov, Sibiu, Oradea</h3>
+            <p>Deep physiological concepts from Barron’s + tricky phrasing traps and unseen practice questions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CITY / TEXTBOOK MATCHER -->
+  <section id="choose-city" class="med-section med-section--subtle">
+    <div class="med-container">
+      <div class="section-head reveal">
+        <h2 class="section-title">Which city are you applying to?</h2>
+        <p class="section-sub">Select your target medical university below to see which textbook applies and which one of us will guide you.</p>
+      </div>
+
+      <div class="city-matcher-box reveal">
+        <div>
+          <span class="matcher-label">1. Select Your Target UMF City</span>
+          <div class="city-chips" id="cityChips">
+            <button class="city-chip selected" data-city="Bucharest (UMFCD)" data-track="corint">Bucharest (Carol Davila)</button>
+            <button class="city-chip" data-city="Cluj-Napoca (UMF)" data-track="barrons">Cluj-Napoca</button>
+            <button class="city-chip" data-city="Iași (UMF)" data-track="corint">Iași</button>
+            <button class="city-chip" data-city="Târgu Mureș (UMFST)" data-track="barrons">Târgu Mureș</button>
+            <button class="city-chip" data-city="Timișoara (UMFT)" data-track="barrons">Timișoara</button>
+            <button class="city-chip" data-city="Craiova (UMF)" data-track="corint">Craiova</button>
+            <button class="city-chip" data-city="Brașov / Sibiu / Oradea" data-track="barrons">Brașov / Sibiu / Oradea</button>
+          </div>
+
+          <span class="matcher-label">2. What Do You Want to Focus On?</span>
+          <div class="city-chips" id="subjectChips" style="margin-bottom: 0;">
+            <button class="city-chip selected" data-subj="Full Theory + Practice Questions">Full Theory + Practice Questions</button>
+            <button class="city-chip" data-subj="Practice Tests & Trap Analysis">Practice Tests &amp; Trap Analysis</button>
+            <button class="city-chip" data-subj="Biology + Organic Chemistry">Biology + Organic Chemistry</button>
+          </div>
+        </div>
+
+        <div class="matcher-output-card">
+          <span class="output-tag" id="trackTag">Required Book: Corint Textbook</span>
+          <h3 id="matchHeading">Prep Track for Bucharest (UMFCD)</h3>
+          <p id="matchBody">You’ll work 1-on-1 with <strong>[Name]</strong> using the Corint textbook (Focus: Full Theory + Practice Questions). We go chapter by chapter, connect concepts logically, and drill official exam questions until the traps become obvious.</p>
+          <a href="#contact" class="btn-med btn-med-primary" style="width: 100%;">Book a Free 20-Min Intro Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE TWO BOOKS BREAKDOWN -->
+  <section id="textbooks" class="med-section">
+    <div class="med-container">
+      <div class="section-head reveal">
+        <h2 class="section-title">Two different books. Two dedicated mentors.</h2>
+        <p class="section-sub">We don’t wing it across unfamiliar curricula. Each of us teaches exclusively from the book we studied for our own entrance exam and know inside out.</p>
+      </div>
+
+      <div class="tracks-grid">
+        <div class="spotlight-card reveal">
+          <div>
+            <span class="book-pill book-pill--corint" style="margin-bottom: 16px; display: inline-block;">TRACK 01 • CORINT</span>
+            <h3>Corint Textbook Prep</h3>
+            <p>Built for students applying to <strong>Bucharest, Iași, and Craiova</strong>. Focused on physiological links, fine textbook details, and single/multiple-choice grids.</p>
+            <ul class="feature-checks">
+              <li><span>✓</span> Clear breakdowns of heavy chapters (Nervous System, Endocrine, Analyzers)</li>
+              <li><span>✓</span> Guided walkthroughs of official UMF question books</li>
+              <li><span>✓</span> Custom visual mind-maps for faster recall</li>
+              <li><span>✓</span> Timed mock exams before test day</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn-med btn-med-outline">Reserve a Corint Spot →</a>
+        </div>
+
+        <div class="spotlight-card reveal reveal-delay-1">
+          <div>
+            <span class="book-pill book-pill--barrons" style="margin-bottom: 16px; display: inline-block;">TRACK 02 • BARRON'S</span>
+            <h3>Barron's Textbook Prep</h3>
+            <p>Built for students applying to <strong>Cluj, Târgu Mureș, Timișoara, Brașov, Sibiu, and Oradea</strong>. Focused on deep physiology logic and wording nuances.</p>
+            <ul class="feature-checks">
+              <li><span>✓</span> Simplifying complex diagrams and tables from Barron's</li>
+              <li><span>✓</span> Training on unseen, logic-based exam questions</li>
+              <li><span>✓</span> Spotting subtle phrasing traps in test statements</li>
+              <li><span>✓</span> Structured weekly active-recall schedules</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn-med btn-med-outline">Reserve a Barron's Spot →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET THE TWO MED STUDENTS -->
+  <section id="about-us" class="med-section med-section--subtle">
+    <div class="med-container">
+      <div class="section-head reveal">
+        <h2 class="section-title">No stiff lecturers. Just two med students who recently stood where you stand.</h2>
+        <p class="section-sub">We tutor part-time alongside medical school for a small number of students so we can give each person real attention.</p>
+      </div>
+
+      <div class="duo-grid">
+        <div class="tutor-profile-card reveal">
+          <div class="profile-top">
+            <img class="profile-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Corint Mentor">
+            <div class="profile-meta">
+              <h3>[Name]</h3>
+              <span>Medical Student • Year [X]</span>
+            </div>
+          </div>
+          <p>“I took my entrance exam on Corint and help [Name] with Barron's Book exam, so I know how overwhelming the books feel when every single sentence looks like a potential test question. I’ll show you how to connect the logic so you don’t have to memorize blindly.”</p>
+          <div class="profile-tags">
+            <span class="mini-tag">Corint Book</span>
+            <span class="mini-tag">Bucharest / Iași / Craiova</span>
+            <span class="mini-tag">UMF Question Banks</span>
+          </div>
+        </div>
+
+        <div class="tutor-profile-card reveal reveal-delay-1">
+          <div class="profile-top">
+            <img class="profile-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Barron's Mentor">
+            <div class="profile-meta">
+              <h3>[Name]</h3>
+              <span>Medical Student • Year [X]</span>
+            </div>
+          </div>
+          <p>“Barron’s is super logical once you visualize how systems interact, but small details can easily trip you up on exam day. We work chapter by chapter with targeted questions until everything clicks.”</p>
+          <div class="profile-tags">
+            <span class="mini-tag">Barron's Book</span>
+            <span class="mini-tag">Cluj / Tg. Mureș / Timișoara</span>
+            <span class="mini-tag">Logic &amp; Traps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="med-section">
+    <div class="med-container">
+      <div class="section-head reveal">
+        <h2 class="section-title">How our sessions work</h2>
+        <p class="section-sub">Straightforward, flexible, and built around your high school and Bacalaureat schedule.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-num">01</div>
+          <h3>Free 20-Minute Chat</h3>
+          <p>We hop on Zoom or Google Meet, check where you currently stand with the material, discuss your target city, and map out a realistic plan.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-num">02</div>
+          <h3>1-on-1 Sessions</h3>
+          <p>We break down each chapter clearly, then solve practice questions together so you understand every detail.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-num">03</div>
+          <h3>Support Between Lessons</h3>
+          <p>Got stuck on a tricky multiple-choice question while studying on your own? Send us a quick photo on WhatsApp and we’ll explain the logic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="med-section med-section--subtle">
+    <div class="med-container">
+      <div class="section-head section-head--center reveal">
+        <h2 class="section-title">Frequently asked questions</h2>
+        <p class="section-sub">Quick answers before you reach out.</p>
+      </div>
+
+      <div class="faq-box reveal">
+        <div class="faq-row">
+          <button class="faq-trigger">
+            Are sessions 1-on-1 or in groups?
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-body">
+            <p>All sessions are 1-on-1 (or a mini-pair of 2 friends if you sign up together at the same level). That way, 100% of the lesson focuses on your pace and your specific questions.</p>
+          </div>
+        </div>
+
+        <div class="faq-row">
+          <button class="faq-trigger">
+            How do online lessons work?
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-body">
+            <p>We meet on Zoom or Google Meet using a shared digital whiteboard (iPad / drawing tablet). We sketch physiological pathways step by step, and after every session you receive a clean PDF with all our notes and diagrams.</p>
+          </div>
+        </div>
+
+        <div class="faq-row">
+          <button class="faq-trigger">
+            How long is a session, and is there any long-term commitment?
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-body">
+            <p>Each session is 60 minutes, enough time to cover theory thoroughly and practice questions without rushing. There are no contracts or rigid packages; if you have a school mock exam or busy week, just let us know 24 hours ahead to reschedule.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- FINAL CTA -->
+  <section id="contact" class="med-section">
+    <div class="med-container">
+      <div class="med-cta-card reveal">
+        <h2>Ready to start preparing smart?</h2>
+        <p>Send us a quick message on WhatsApp or email with the city you're applying to and your current grade, we’ll get back to you the same day.</p>
+        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative;">
+          <a href="https://wa.me/40723855876" target="_blank" class="btn-med btn-med-white">
+            Message Us on WhatsApp
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="mailto:ppp2jak@gmail.com?subject=Med%20School%20Tutoring%20Inquiry" 
+             onclick="
+               const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+               if (!isMobile) {
+                 event.preventDefault();
+                 if (navigator.clipboard) { navigator.clipboard.writeText('ppp2jak@gmail.com'); }
+                 window.open('https://mail.google.com/mail/?view=cm&fs=1&to=ppp2jak@gmail.com&su=Med%20School%20Tutoring%20Inquiry', '_blank');
+               }
+             " 
+             class="btn-med btn-med-outline" 
+             style="color: #fff; border-color: rgba(255,255,255,0.25); background: transparent;">
+            Send an Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="med-footer">
+    <div class="med-container">
+      <div class="footer-bottom">
+        <a href="#" class="brand-logo" style="padding-left: 0;">
+          <span class="brand-mark">+</span>
+          MedPrep Duo
+        </a>
+        <span>Med School Entrance Tutoring in Romania (Corint &amp; Barron's) • Online Nationwide • Physical face to face in București & Târgu Mureș</span>
+        <span>© 2026 MedPrep Duo</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // 1. Scroll Reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // 2. Spotlight Hover Effect
+  document.querySelectorAll('.spotlight-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // 3. Interactive City & Subject Matcher
+  let selectedCity = 'Bucharest (UMFCD)';
+  let selectedTrack = 'corint';
+  let selectedSubject = 'Full Theory + Practice Questions';
+
+  function updateCityMatch() {
+    const tagEl = document.getElementById('trackTag');
+    const titleEl = document.getElementById('matchHeading');
+    const bodyEl = document.getElementById('matchBody');
+
+    titleEl.textContent = `Prep Track for ${selectedCity}`;
+
+    if (selectedTrack === 'corint') {
+      tagEl.textContent = 'Required Book: Corint Textbook';
+      tagEl.style.background = 'rgba(79, 70, 229, 0.08)';
+      tagEl.style.color = '#4F46E5';
+      bodyEl.innerHTML = `You’ll work 1-on-1 with <strong>[Name]</strong> using the Corint textbook (Focus: ${selectedSubject}). We go chapter by chapter, connect concepts logically, and drill official exam questions until the traps become obvious.`;
+    } else {
+      tagEl.textContent = "Required Book: Barron's Textbook";
+      tagEl.style.background = 'rgba(13, 148, 136, 0.09)';
+      tagEl.style.color = '#0D9488';
+      bodyEl.innerHTML = `You’ll work 1-on-1 with <strong>[Name]</strong> using the Barron's textbook (Focus: ${selectedSubject}). We clarify every physiological process and practice unseen, logic-based questions tailored to your target university.`;
+    }
+  }
+
+  document.querySelectorAll('#cityChips .city-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#cityChips .city-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedCity = chip.getAttribute('data-city');
+      selectedTrack = chip.getAttribute('data-track');
+      updateCityMatch();
+    });
+  });
+
+  document.querySelectorAll('#subjectChips .city-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#subjectChips .city-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedSubject = chip.getAttribute('data-subj');
+      updateCityMatch();
+    });
+  });
+
+  // 4. FAQ Accordion
+  document.querySelectorAll('.faq-row').forEach(row => {
+    const trigger = row.querySelector('.faq-trigger');
+    const body = row.querySelector('.faq-body');
+    trigger.addEventListener('click', () => {
+      const isOpen = row.classList.contains('open');
+      document.querySelectorAll('.faq-row').forEach(r => {
+        r.classList.remove('open');
+        r.querySelector('.faq-body').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        row.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
